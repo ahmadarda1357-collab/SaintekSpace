@@ -1,0 +1,121 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  peminjam
+  admin_sarana
+}
+
+enum JenisTransaksi {
+  booking
+  peminjaman
+}
+
+enum StatusTransaksi {
+  Menunggu
+  Disetujui
+  Ditolak
+  Selesai
+}
+
+enum KondisiKembali {
+  baik
+  rusak
+}
+
+model User {
+  id_user       Int         @id @default(autoincrement())
+  nama          String
+  email         String      @unique
+  password      String
+  role          Role        @default(peminjam)
+  program_studi String
+  no_hp         String
+  transaksi     Transaksi[]
+
+  @@map("users")
+}
+
+model Gedung {
+  id_gedung   Int    @id @default(autoincrement())
+  nama_gedung String
+  lokasi      String
+  aset        Aset[]
+
+  @@map("gedung")
+}
+
+model Kategori {
+  id_kategori   Int    @id @default(autoincrement())
+  nama_kategori String @unique
+  aset          Aset[]
+
+  @@map("kategori")
+}
+
+model Aset {
+  id_aset          Int            @id @default(autoincrement())
+  id_gedung        Int
+  id_kategori      Int
+  nama_aset        String
+  kapasitas_jumlah Int
+  kondisi          String         @default("Baik")
+  status           String         @default("Tersedia")
+  gambar           String?
+  gedung           Gedung         @relation(fields: [id_gedung], references: [id_gedung], onDelete: Cascade)
+  kategori         Kategori       @relation(fields: [id_kategori], references: [id_kategori], onDelete: Restrict)
+  jadwal_kuliah    JadwalKuliah[]
+  transaksi        Transaksi[]
+
+  @@map("aset")
+}
+
+model JadwalKuliah {
+  id_jadwal   Int     @id @default(autoincrement())
+  id_aset     Int
+  hari        String
+  jam_mulai   String
+  jam_selesai String
+  mata_kuliah String?
+  aset        Aset    @relation(fields: [id_aset], references: [id_aset], onDelete: Cascade)
+
+  @@map("jadwal_kuliah")
+}
+
+model Transaksi {
+  id_transaksi  Int             @id @default(autoincrement())
+  id_user       Int
+  id_aset       Int
+  jenis         JenisTransaksi
+  tgl_mulai     String
+  jam_mulai     String
+  tgl_selesai   String
+  jam_selesai   String
+  jumlah        Int             @default(1)
+  keperluan     String
+  lampiran      String
+  status        StatusTransaksi @default(Menunggu)
+  catatan_admin String?
+  user          User            @relation(fields: [id_user], references: [id_user], onDelete: Cascade)
+  aset          Aset            @relation(fields: [id_aset], references: [id_aset], onDelete: Cascade)
+  pengembalian  Pengembalian?
+
+  @@map("transaksi")
+}
+
+model Pengembalian {
+  id_pengembalian Int            @id @default(autoincrement())
+  id_transaksi    Int            @unique
+  tgl_kembali     String
+  kondisi_kembali KondisiKembali
+  catatan         String?
+  transaksi       Transaksi      @relation(fields: [id_transaksi], references: [id_transaksi], onDelete: Cascade)
+
+  @@map("pengembalian")
+}

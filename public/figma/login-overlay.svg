@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="544" height="720" viewBox="0 0 544 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path id="Subtle Gradient Overlay for Text Legibility" d="M0 0H544V720H0V0Z" fill="url(#paint0_linear_0_63)"/>
+<defs>
+<linearGradient id="paint0_linear_0_63" x1="214.5" y1="835" x2="214.5" y2="115" gradientUnits="userSpaceOnUse">
+<stop stop-color="#020617" stop-opacity="0.9"/>
+<stop offset="0.5" stop-color="#020617" stop-opacity="0.4"/>
+<stop offset="1" stop-color="#020617" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

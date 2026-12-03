@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --figma-navy-primary: #00288e;
+    --figma-blue-bright: #2563eb;
+    --figma-green-active: #006c49;
+    --figma-bg-magnolia: #faf8ff;
+    --figma-surface-titan: #f2f3ff;
+    --figma-ebony: #131b2e;
+    --figma-mako: #444653;
+  }
+
+  body {
+    background-color: #faf8ff;
+    color: #131b2e;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+.font-jakarta {
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+}
+
+.font-manrope {
+  font-family: var(--font-manrope), "Manrope", sans-serif;
+}
+
+.font-hanken {
+  font-family: var(--font-hanken), "Hanken Grotesk", sans-serif;
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float-1 {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-float-2 {
+  animation: floatSlow 6.5s ease-in-out 1.2s infinite;
+}
+
+.animate-float-3 {
+  animation: floatSlow 7s ease-in-out 2.4s infinite;
+}
+
+.bg-navy-grid {
+  background-image:
+    linear-gradient(to right, rgba(96, 165, 250, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(96, 165, 250, 0.08) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .print-area {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}

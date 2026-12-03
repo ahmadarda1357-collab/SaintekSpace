@@ -1,0 +1,8 @@
+{
+  "name": "ReplyOtto",
+  "description": "AI-powered WhatsApp reply assistant for service businesses (Bengkel, Laundry, Salon). Generate professional yet friendly message drafts based on your business profile.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
