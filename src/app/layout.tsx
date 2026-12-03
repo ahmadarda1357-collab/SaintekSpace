@@ -1,26 +1,7 @@
 import type { Metadata } from "next";
-import { Hanken_Grotesk, Manrope, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { getSessionUser } from "@/lib/auth";
 import { AppShellChrome } from "@/components/AppShellChrome";
-
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-jakarta",
-});
-
-const manrope = Manrope({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-manrope",
-});
-
-const hankenGrotesk = Hanken_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-hanken",
-});
 
 export const metadata: Metadata = {
   title: "SaintekSpace — Peminjaman Barang & Booking Ruangan FST UIN Walisongo",
@@ -36,11 +17,20 @@ export default async function RootLayout({
   const user = await getSessionUser();
 
   return (
-    <html
-      lang="id"
-      className={`${plusJakarta.variable} ${manrope.variable} ${hankenGrotesk.variable}`}
-    >
-      <body className={`${plusJakarta.className} min-h-screen antialiased`}>
+    <html lang="id">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        />
+      </head>
+      <body className="font-jakarta min-h-screen antialiased">
         <AppShellChrome user={user}>{children}</AppShellChrome>
       </body>
     </html>
