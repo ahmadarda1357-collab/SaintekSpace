@@ -16,7 +16,6 @@ Aplikasi web full-stack untuk pengelolaan peminjaman barang inventaris dan booki
 6. **Kalender Jadwal Interaktif:** Tampilan Bulan, Minggu, dan Hari untuk seluruh transaksi berstatus `Disetujui`.
 7. **Panel Admin Sarana:** Persetujuan pengajuan, pengembalian barang, serta CRUD Gedung, Kategori, Aset, Jadwal Kuliah, dan Pengguna.
 8. **Laporan & Rekapitulasi Pimpinan/Admin:** Filter periode/gedung/kategori/aset/status, KPI ringkas, grafik Recharts, Export CSV, dan Cetak Laporan (Print-friendly PDF).
-9. **RBAC (Role-Based Access Control):** Pemisahan hak akses di level UI, Middleware, dan API Route untuk role `peminjam`, `admin_sarana`, dan `pimpinan`.
 
 ---
 
@@ -84,7 +83,7 @@ Seluruh akun demo di bawah ini dibuat otomatis oleh `prisma/seed.ts` dan juga te
 | :--- | :--- | :--- | :--- |
 | `peminjam` | `mahasiswa@walisongo.ac.id` | `password123` | Cek katalog & slot kosong, ajukan booking/pinjam + upload surat, lihat kalender & riwayat milik sendiri |
 | `admin_sarana` | `admin.sarana@walisongo.ac.id` | `password123` | Semua akses pemantauan + persetujuan pengajuan, pencatatan pengembalian, CRUD master data & user, laporan |
-| `pimpinan` | `dekan.fst@walisongo.ac.id` | `password123` | Akses read-only ke dashboard analitik, kalender jadwal, riwayat seluruh transaksi, laporan & export CSV/PDF |
+
 
 ---
 
