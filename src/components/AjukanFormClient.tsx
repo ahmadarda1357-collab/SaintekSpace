@@ -177,7 +177,12 @@ export function AjukanFormClient({
         setError(data.error || "Gagal mengunggah file.");
         return;
       }
-      setLampiranPath(data.path);
+      const uploadedUrl = data.url || data.path;
+      if (!uploadedUrl) {
+        setError("URL file hasil unggahan tidak ditemukan.");
+        return;
+      }
+      setLampiranPath(uploadedUrl);
       setLampiranName(file.name);
     } catch {
       setError("Gagal mengunggah surat permohonan.");
@@ -399,8 +404,15 @@ export function AjukanFormClient({
                 </div>
                 {lampiranPath && (
                   <div className="mt-2.5 flex items-center gap-2 text-xs font-semibold text-[#00714D]">
-                    <FileUp className="h-4 w-4" />
-                    <span>Terunggah: {lampiranName || lampiranPath}</span>
+                    <FileUp className="h-4 w-4 shrink-0" />
+                    <a
+                      href={lampiranPath}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="truncate underline hover:text-[#004d34]"
+                    >
+                      Terunggah: {lampiranName || lampiranPath}
+                    </a>
                   </div>
                 )}
               </div>

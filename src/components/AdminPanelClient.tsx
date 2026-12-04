@@ -213,7 +213,12 @@ export function AdminPanelClient({
         showMessage("error", data.error || "Gagal mengunggah gambar aset.");
         return;
       }
-      setAsetForm((prev) => ({ ...prev, gambar: data.path }));
+      const uploadedUrl = data.url || data.path;
+      if (!uploadedUrl) {
+        showMessage("error", "URL gambar hasil unggahan tidak ditemukan.");
+        return;
+      }
+      setAsetForm((prev) => ({ ...prev, gambar: uploadedUrl }));
       showMessage("success", "Gambar aset berhasil diunggah.");
     } catch {
       showMessage("error", "Gagal mengunggah gambar aset.");
@@ -365,14 +370,20 @@ export function AdminPanelClient({
                           {formatTanggalId(tx.tgl_mulai)} ({tx.jam_mulai}) s.d.{" "}
                           {formatTanggalId(tx.tgl_selesai)} ({tx.jam_selesai})
                         </p>
-                        <a
-                          href={tx.lampiran}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#00288E] hover:underline"
-                        >
-                          Buka Surat Permohonan <ExternalLink className="h-3 w-3" />
-                        </a>
+                        {tx.lampiran ? (
+                          <a
+                            href={tx.lampiran}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#00288E] hover:underline"
+                          >
+                            Buka Surat Permohonan <ExternalLink className="h-3 w-3" />
+                          </a>
+                        ) : (
+                          <span className="text-xs text-[#757684]">
+                            Tanpa lampiran
+                          </span>
+                        )}
                       </div>
 
                       <div className="flex shrink-0 items-center gap-2">
@@ -1329,7 +1340,7 @@ export function AdminPanelClient({
               )}
             </div>
             <Input
-              placeholder="Atau masukkan URL / path gambar (/uploads/... atau https://...)"
+              placeholder="Atau masukkan URL gambar publik (https://...)"
               value={asetForm.gambar}
               onChange={(e) => setAsetForm({ ...asetForm, gambar: e.target.value })}
             />

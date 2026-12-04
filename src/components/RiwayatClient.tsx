@@ -514,14 +514,20 @@ export function RiwayatClient({ items, showUserColumn }: RiwayatClientProps) {
             )}
 
             <div className="flex items-center justify-between pt-2">
-              <a
-                href={detailItem.lampiran}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#00288E] hover:underline"
-              >
-                Buka Surat Permohonan <ExternalLink className="h-3.5 w-3.5" />
-              </a>
+              {detailItem.lampiran ? (
+                <a
+                  href={detailItem.lampiran}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#00288E] hover:underline"
+                >
+                  Buka Surat Permohonan <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              ) : (
+                <span className="text-xs text-[#757684]">
+                  Tanpa lampiran surat
+                </span>
+              )}
               <Link
                 href={`/aset/${detailItem.aset.id_aset}`}
                 className="rounded-[8px] bg-[#00288E] px-4 py-2 text-xs font-semibold text-white hover:bg-[#001f70]"
